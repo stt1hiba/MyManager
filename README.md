@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MyManager - Application Backoffice de Gestion
 
 ## Description
@@ -290,3 +291,7 @@ Pour toute question ou problème, veuillez consulter la documentation ou créer 
 
 **Version** : 1.0.0  
 **Dernière mise à jour** : 2024
+=======
+# MyManager
+Application de gestion locative en JavaScript Vanilla
+>>>>>>> 980ddf81ffcb13bf5d568db21ce9333aadc20c4f
