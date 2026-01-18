@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails Produit - MyManager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand ms-3" href="dashboard.html">
+                <i class="fas fa-briefcase me-2"></i><span data-i18n="app.title">MyManager</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <div class="dropdown me-3">
+                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-globe me-1"></i><span id="currentLanguage">Français</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="fr">🇫🇷 Français</a></li>
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="en">🇬🇧 English</a></li>
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="ar">🇲🇦 العربية</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-outline-light" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt me-1"></i><span data-i18n="nav.logout">Déconnexion</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Détails du Produit</h2>
+                    <div>
+                        <button class="btn btn-primary me-2" onclick="exportToPDF('detailsContent')">
+                            <i class="fas fa-file-pdf me-1"></i>
+                            <span data-i18n="common.exportPDF">Exporter PDF</span>
+                        </button>
+                        <a href="products.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Retour
+                        </a>
+                    </div>
+                </div>
+
+                <div id="detailsContent" class="details-card">
+                    <h3>Informations de la Propriété</h3>
+                    <div id="productDetails">
+                        <div class="detail-row">
+                            <div class="detail-label">ID:</div>
+                            <div class="detail-value" id="productId">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Nom:</div>
+                            <div class="detail-value" id="productName">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Type:</div>
+                            <div class="detail-value" id="productType">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Adresse:</div>
+                            <div class="detail-value" id="productAddress">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Ville:</div>
+                            <div class="detail-value" id="productCity">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Prix par nuit:</div>
+                            <div class="detail-value" id="productPrice">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Chambres:</div>
+                            <div class="detail-value" id="productBedrooms">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Lits:</div>
+                            <div class="detail-value" id="productBeds">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Capacité:</div>
+                            <div class="detail-value" id="productCapacity">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Salles de bain:</div>
+                            <div class="detail-value" id="productBathrooms">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Statut:</div>
+                            <div class="detail-value" id="productStatus">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Note:</div>
+                            <div class="detail-value" id="productRating">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Description:</div>
+                            <div class="detail-value" id="productDescription">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/localStorageAPI.js"></script>
+    <script src="js/localStorageIntegration.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        async function loadProductDetails() {
+            await dataManager.loadAllData();
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            
+            if (!productId) {
+                window.location.href = 'products.html';
+                return;
+            }
+
+            const product = dataManager.getItemById('products', productId);
+            if (!product) {
+                window.location.href = 'products.html';
+                return;
+            }
+
+            const statusMap = {
+                'available': { text: 'Disponible', class: 'success' },
+                'booked': { text: 'Réservé', class: 'warning' },
+                'maintenance': { text: 'Maintenance', class: 'danger' }
+            };
+            const statusInfo = statusMap[product.status] || { text: product.status, class: 'secondary' };
+
+            document.getElementById('productId').textContent = product.id;
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productType').textContent = product.type;
+            document.getElementById('productAddress').textContent = product.address;
+            document.getElementById('productCity').textContent = product.city;
+            document.getElementById('productPrice').textContent = formatCurrency(product.pricePerNight || 0) + ' / nuit';
+            document.getElementById('productBedrooms').textContent = product.bedrooms || 0;
+            document.getElementById('productBeds').textContent = product.beds || 0;
+            document.getElementById('productCapacity').textContent = (product.capacity || 0) + ' personnes';
+            document.getElementById('productBathrooms').textContent = product.bathrooms || 1;
+            document.getElementById('productStatus').innerHTML = `<span class="badge bg-${statusInfo.class}">${statusInfo.text}</span>`;
+            document.getElementById('productRating').textContent = (product.rating || 'N/A') + ' ⭐ (' + (product.reviewsCount || 0) + ' avis)';
+            document.getElementById('productDescription').textContent = product.description || 'Aucune description';
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProductDetails);
+    </script>
+</body>
+</html>

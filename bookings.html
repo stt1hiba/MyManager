@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservations - MyManager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        
+        <div class="bg-dark border-right" id="sidebar-wrapper">
+            <div class="sidebar-heading text-white">
+                <i class="fas fa-cogs me-2"></i> MyManager
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="dashboard.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-tachometer-alt me-2"></i> <span data-i18n="sidebar.dashboard">Dashboard</span>
+                </a>
+                <a href="users.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-users me-2"></i> <span data-i18n="sidebar.users">Utilisateurs</span>
+                </a>
+                <a href="properties.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-home me-2"></i> <span data-i18n="sidebar.properties">Propriétés</span>
+                </a>
+                <a href="bookings.html" class="list-group-item list-group-item-action bg-dark text-white active">
+                    <i class="fas fa-calendar-check me-2"></i> <span data-i18n="sidebar.bookings">Réservations</span>
+                </a>
+                <a href="reviews.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-star me-2"></i> <span data-i18n="sidebar.reviews">Avis</span>
+                </a>
+            </div>
+        </div>
+
+        
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                <div class="container-fluid">
+                    <button class="btn btn-primary" id="menu-toggle"><i class="fas fa-bars"></i></button>
+                    <div class="ms-auto d-flex align-items-center">
+                        <div class="dropdown me-3">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+                                <i class="fas fa-globe"></i> <span id="currentLanguage">FR</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item lang-switch" href="#" data-lang="fr">🇫🇷 Français</a></li>
+                                <li><a class="dropdown-item lang-switch" href="#" data-lang="en">🇬🇧 English</a></li>
+                                <li><a class="dropdown-item lang-switch" href="#" data-lang="ar">🇲🇦 العربية</a></li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-outline-danger" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> <span data-i18n="nav.logout">Déconnexion</span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="container-fluid p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="h2" data-i18n="bookings.title">Gestion des Réservations</h1>
+                    <div class="btn-toolbar">
+                        <button class="btn btn-sm btn-success me-2" id="exportCSVBtn">
+                            <i class="fas fa-file-csv me-1"></i> <span data-i18n="bookings.export">Exporter CSV</span>
+                        </button>
+                        <button class="btn btn-sm btn-danger me-2" id="exportPDFBtn">
+                            <i class="fas fa-file-pdf me-1"></i> <span data-i18n="common.exportPDF">Exporter PDF</span>
+                        </button>
+                        <button class="btn btn-sm btn-primary" id="addBookingBtn">
+                            <i class="fas fa-plus me-1"></i> <span data-i18n="bookings.add">Ajouter une réservation</span>
+                        </button>
+                    </div>
+                </div>
+
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label" data-i18n="bookings.search">Rechercher</label>
+                                <input type="text" class="form-control" id="searchInput" placeholder="ID, Client, Logement...">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label" data-i18n="bookings.status">Statut</label>
+                                <select class="form-select" id="statusFilter">
+                                    <option value="all" data-i18n="bookings.all">Tous</option>
+                                    <option value="pending" data-i18n="bookings.pending">En attente</option>
+                                    <option value="confirmed" data-i18n="bookings.confirmed">Confirmée</option>
+                                    <option value="completed" data-i18n="bookings.completed">Terminée</option>
+                                    <option value="cancelled" data-i18n="bookings.cancelled">Annulée</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Date début</label>
+                                <input type="date" class="form-control" id="dateFromFilter">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Date fin</label>
+                                <input type="date" class="form-control" id="dateToFilter">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" data-i18n="common.sortBy">Trier par</label>
+                                <select class="form-select" id="sortSelect">
+                                    <option value="date-desc">Date (récent)</option>
+                                    <option value="date-asc">Date (ancien)</option>
+                                    <option value="total-desc">Montant (décroissant)</option>
+                                    <option value="total-asc">Montant (croissant)</option>
+                                    <option value="status-asc">Statut (A-Z)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th data-i18n="bookings.property">Logement</th>
+                                        <th data-i18n="bookings.client">Client</th>
+                                        <th data-i18n="bookings.checkIn">Arrivée</th>
+                                        <th data-i18n="bookings.checkOut">Départ</th>
+                                        <th data-i18n="bookings.nights">Nuits</th>
+                                        <th data-i18n="bookings.guests">Voyageurs</th>
+                                        <th data-i18n="bookings.total">Total</th>
+                                        <th data-i18n="bookings.status">Statut</th>
+                                        <th data-i18n="bookings.actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookingsTableBody">
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+
+                        
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div>
+                                <span data-i18n="common.showing">Affichage</span>
+                                <span id="showingInfo">0-0 sur 0</span>
+                                <span data-i18n="common.entries">entrées</span>
+                            </div>
+                            <nav>
+                                <ul class="pagination mb-0" id="pagination">
+                                    
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bookingModalTitle">Ajouter une réservation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookingForm">
+                        <input type="hidden" id="bookingId">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" data-i18n="bookings.property">Logement *</label>
+                                <select class="form-select" id="bookingPropertyId" required>
+                                    <option value="">Sélectionner un logement</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" data-i18n="bookings.client">Client *</label>
+                                <select class="form-select" id="bookingClientId" required>
+                                    <option value="">Sélectionner un client</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label" data-i18n="bookings.checkIn">Date d'arrivée *</label>
+                                <input type="date" class="form-control" id="bookingCheckIn" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label" data-i18n="bookings.checkOut">Date de départ *</label>
+                                <input type="date" class="form-control" id="bookingCheckOut" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label" data-i18n="bookings.guests">Nombre de voyageurs *</label>
+                                <input type="number" class="form-control" id="bookingGuests" min="1" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" data-i18n="bookings.status">Statut *</label>
+                                <select class="form-select" id="bookingStatus" required>
+                                    <option value="pending" data-i18n="bookings.pending">En attente</option>
+                                    <option value="confirmed" data-i18n="bookings.confirmed">Confirmée</option>
+                                    <option value="completed" data-i18n="bookings.completed">Terminée</option>
+                                    <option value="cancelled" data-i18n="bookings.cancelled">Annulée</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prix par nuit (€)</label>
+                                <input type="number" class="form-control" id="bookingPricePerNight" step="0.01" readonly>
+                            </div>
+                        </div>
+                        <div class="alert alert-info">
+                            <strong>Total calculé :</strong> <span id="bookingTotal">0 €</span>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="common.cancel">Annuler</button>
+                    <button type="button" class="btn btn-primary" id="saveBookingBtn" data-i18n="common.save">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/localStorageAPI.js"></script>
+    <script src="js/bookings.js"></script>
+</body>
+</html>
+

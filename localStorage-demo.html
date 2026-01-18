@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalStorage API - Démonstration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .demo-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .demo-card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .demo-card-body {
+            padding: 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            border-left: 4px solid #007bff;
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        .action-btn {
+            margin: 5px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .console-output {
+            background: #2d3748;
+            color: #e2e8f0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            max-height: 300px;
+            overflow-y: auto;
+            border-radius: 5px;
+        }
+        .key-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .key-item {
+            padding: 8px 12px;
+            margin: 2px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .key-item:hover {
+            background: #e9ecef;
+        }
+        .key-name {
+            font-weight: 500;
+            color: #495057;
+        }
+        .key-type {
+            font-size: 0.8rem;
+            color: #6c757d;
+            background: #dee2e6;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid #28a745;
+        }
+        .feature-title {
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+        .feature-desc {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        
+        <div class="text-center mb-4">
+            <h1 class="display-4">
+                <i class="fas fa-database text-primary"></i>
+                LocalStorage API
+            </h1>
+            <p class="lead text-muted">Démonstration interactive de l'API de gestion du localStorage</p>
+        </div>
+
+        
+        <div class="demo-card">
+            <div class="demo-card-header">
+                <i class="fas fa-chart-bar"></i> Statistiques de Stockage
+            </div>
+            <div class="demo-card-body">
+                <div class="stats-grid" id="statsGrid">
+                    
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Utilisation de l'espace</label>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" id="storageProgress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="demo-card">
+            <div class="demo-card-header">
+                <i class="fas fa-bolt"></i> Actions Rapides
+            </div>
+            <div class="demo-card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="mb-3">Gestion des données</h6>
+                        <button class="btn btn-primary action-btn" onclick="addSampleData()">
+                            <i class="fas fa-plus"></i> Ajouter données exemple
+                        </button>
+                        <button class="btn btn-info action-btn" onclick="refreshDisplay()">
+                            <i class="fas fa-sync"></i> Actualiser
+                        </button>
+                        <button class="btn btn-warning action-btn" onclick="exportData()">
+                            <i class="fas fa-download"></i> Exporter
+                        </button>
+                        <button class="btn btn-danger action-btn" onclick="clearAllData()">
+                            <i class="fas fa-trash"></i> Tout effacer
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="mb-3">Tests et démonstration</h6>
+                        <button class="btn btn-success action-btn" onclick="runPerformanceTest()">
+                            <i class="fas fa-tachometer-alt"></i> Test performance
+                        </button>
+                        <button class="btn btn-secondary action-btn" onclick="testExpiration()">
+                            <i class="fas fa-clock"></i> Test expiration
+                        </button>
+                        <button class="btn btn-dark action-btn" onclick="showConsoleHelp()">
+                            <i class="fas fa-terminal"></i> Aide console
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="demo-card">
+            <div class="demo-card-header">
+                <i class="fas fa-key"></i> Clés Stockées (<span id="keysCount">0</span>)
+            </div>
+            <div class="demo-card-body">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" id="searchInput" placeholder="Rechercher une clé...">
+                    <button class="btn btn-outline-secondary" onclick="searchKeys()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="key-list" id="keysList">
+                    
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="demo-card">
+            <div class="demo-card-header">
+                <i class="fas fa-edit"></i> Test de Stockage
+            </div>
+            <div class="demo-card-body">
+                <form id="storageForm">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="form-label">Clé</label>
+                            <input type="text" class="form-control" id="storageKey" placeholder="Nom de la clé">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Valeur</label>
+                            <input type="text" class="form-control" id="storageValue" placeholder="Valeur (JSON autorisé)">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Expiration (min)</label>
+                            <input type="number" class="form-control" id="expirationMinutes" placeholder="Facultatif">
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Stocker
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" onclick="loadKey()">
+                            <i class="fas fa-folder-open"></i> Charger
+                        </button>
+                        <button type="button" class="btn btn-outline-danger" onclick="deleteKey()">
+                            <i class="fas fa-trash"></i> Supprimer
+                        </button>
+                    </div>
+                </form>
+                <div id="storageResult" class="mt-3"></div>
+            </div>
+        </div>
+
+        
+        <div class="demo-card">
+            <div class="demo-card-header">
+                <i class="fas fa-star"></i> Caractéristiques de l'API
+            </div>
+            <div class="demo-card-body">
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-title">
+                            <i class="fas fa-shield-alt text-success"></i> Sécurité
+                        </div>
+                        <div class="feature-desc">
+                            Validation des données, gestion d'erreurs, et support de chiffrement optionnel
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-title">
+                            <i class="fas fa-clock text-warning"></i> Expiration
+                        </div>
+                        <div class="feature-desc">
+                            Stockage temporaire avec expiration automatique des données
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-title">
+                            <i class="fas fa-search text-info"></i> Recherche
+                        </div>
+                        <div class="feature-desc">
+                            Fonction de recherche intelligente dans toutes les données
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-title">
+                            <i class="fas fa-chart-pie text-primary"></i> Statistiques
+                        </div>
+                        <div class="feature-desc">
+                            Analyse détaillée de l'utilisation du stockage local
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-title">
+                            <i class="fas fa-download text-secondary"></i> Export/Import
+                        </div>
+                        <div class="feature-desc">
+                            Sauvegarde et restauration complètes des données
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-title">
+                            <i class="fas fa-eye text-dark"></i> Observateur
+                        </div>
+                        <div class="feature-desc">
+                            Surveillance en temps réel des changements de données
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="demo-card">
+            <div class="demo-card-header">
+                <i class="fas fa-terminal"></i> Console de Sortie
+            </div>
+            <div class="demo-card-body">
+                <div class="console-output p-3" id="consoleOutput">
+                    <div>🚀 LocalStorage API - Console de démonstration</div>
+                    <div>💡 Les actions apparaîtront ici...</div>
+                </div>
+                <button class="btn btn-sm btn-outline-secondary mt-2" onclick="clearConsole()">
+                    <i class="fas fa-eraser"></i> Effacer console
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/localStorageAPI.js"></script>
+    <script>
+        // Initialisation
+        let currentKeys = [];
+
+        /**
+         * Ajoute un message à la console
+         */
+        function addConsoleMessage(message, type = 'info') {
+            const consoleOutput = document.getElementById('consoleOutput');
+            const timestamp = new Date().toLocaleTimeString();
+            const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : type === 'warning' ? '⚠️' : '💡';
+            const messageDiv = document.createElement('div');
+            messageDiv.innerHTML = `${icon} [${timestamp}] ${message}`;
+            consoleOutput.appendChild(messageDiv);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        /**
+         * Rafraîchit l'affichage des statistiques
+         */
+        function refreshStats() {
+            const stats = LocalStorageAPI.stats();
+            const statsGrid = document.getElementById('statsGrid');
+            
+            statsGrid.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${stats.totalKeys}</div>
+                    <div class="stat-label">Clés stockées</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.totalSizeFormatted}</div>
+                    <div class="stat-label">Espace utilisé</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.usagePercentage}%</div>
+                    <div class="stat-label">Utilisation</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.remainingSpaceFormatted}</div>
+                    <div class="stat-label">Espace disponible</div>
+                </div>
+            `;
+
+            // Mise à jour de la barre de progression
+            const progressBar = document.getElementById('storageProgress');
+            progressBar.style.width = `${Math.min(stats.usagePercentage, 100)}%`;
+            progressBar.className = `progress-bar ${stats.usagePercentage > 80 ? 'bg-danger' : stats.usagePercentage > 60 ? 'bg-warning' : 'bg-success'}`;
+        }
+
+        /**
+         * Rafraîchit la liste des clés
+         */
+        function refreshKeysList() {
+            currentKeys = LocalStorageAPI.api.getAllKeys();
+            const keysList = document.getElementById('keysList');
+            const keysCount = document.getElementById('keysCount');
+            
+            keysCount.textContent = currentKeys.length;
+            
+            if (currentKeys.length === 0) {
+                keysList.innerHTML = '<div class="text-muted text-center p-3">Aucune clé stockée</div>';
+                return;
+            }
+
+            keysList.innerHTML = currentKeys.map(key => {
+                const value = LocalStorageAPI.get(key);
+                const type = Array.isArray(value) ? 'array' : typeof value;
+                const preview = JSON.stringify(value).substring(0, 50) + (JSON.stringify(value).length > 50 ? '...' : '');
+                
+                return `
+                    <div class="key-item" onclick="selectKey('${key}')" style="cursor: pointer;">
+                        <div>
+                            <div class="key-name">${key}</div>
+                            <div class="text-muted small">${preview}</div>
+                        </div>
+                        <div class="key-type">${type}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Sélectionne une clé
+         */
+        function selectKey(key) {
+            document.getElementById('storageKey').value = key;
+            addConsoleMessage(`Clé sélectionnée: ${key}`);
+        }
+
+        /**
+         * Ajoute des données exemple
+         */
+        function addSampleData() {
+            try {
+                // Données utilisateur
+                LocalStorageAPI.set('user_profile', {
+                    id: 1,
+                    name: 'Jean Dupont',
+                    email: 'jean@example.com',
+                    preferences: { theme: 'dark', language: 'fr' }
+                });
+
+                // Données de configuration
+                LocalStorageAPI.set('app_config', {
+                    version: '1.0.0',
+                    apiUrl: 'https://api.example.com',
+                    timeout: 5000,
+                    features: ['auth', 'dashboard', 'reports']
+                });
+
+                // Données de session
+                LocalStorageAPI.api.setItemWithExpiration('session_token', 'abc123xyz', 30);
+
+                // Données de tableau
+                LocalStorageAPI.set('recent_activities', [
+                    { id: 1, action: 'Login', timestamp: new Date().toISOString() },
+                    { id: 2, action: 'View Dashboard', timestamp: new Date().toISOString() }
+                ]);
+
+                addConsoleMessage('Données exemple ajoutées avec succès', 'success');
+                refreshDisplay();
+            } catch (error) {
+                addConsoleMessage(`Erreur: ${error.message}`, 'error');
+            }
+        }
+
+        /**
+         * Recherche des clés
+         */
+        function searchKeys() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            if (!searchTerm) {
+                refreshKeysList();
+                return;
+            }
+
+            const results = LocalStorageAPI.search(searchTerm);
+            const keysList = document.getElementById('keysList');
+            
+            if (Object.keys(results).length === 0) {
+                keysList.innerHTML = '<div class="text-muted text-center p-3">Aucun résultat trouvé</div>';
+                addConsoleMessage(`Recherche "${searchTerm}": aucun résultat`, 'warning');
+                return;
+            }
+
+            keysList.innerHTML = Object.keys(results).map(key => {
+                const value = results[key];
+                const type = Array.isArray(value) ? 'array' : typeof value;
+                const preview = JSON.stringify(value).substring(0, 50) + (JSON.stringify(value).length > 50 ? '...' : '');
+                
+                return `
+                    <div class="key-item" onclick="selectKey('${key}')" style="cursor: pointer;">
+                        <div>
+                            <div class="key-name">${key}</div>
+                            <div class="text-muted small">${preview}</div>
+                        </div>
+                        <div class="key-type">${type}</div>
+                    </div>
+                `;
+            }).join('');
+
+            addConsoleMessage(`Recherche "${searchTerm}": ${Object.keys(results).length} résultats`, 'success');
+        }
+
+        /**
+         * Gestion du formulaire de stockage
+         */
+        document.getElementById('storageForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const key = document.getElementById('storageKey').value.trim();
+            const value = document.getElementById('storageValue').value.trim();
+            const expiration = document.getElementById('expirationMinutes').value;
+            
+            if (!key || !value) {
+                addConsoleMessage('Veuillez remplir la clé et la valeur', 'warning');
+                return;
+            }
+
+            try {
+                // Essayer de parser comme JSON
+                let parsedValue;
+                try {
+                    parsedValue = JSON.parse(value);
+                } catch {
+                    parsedValue = value;
+                }
+
+                if (expiration) {
+                    const result = LocalStorageAPI.api.setItemWithExpiration(key, parsedValue, parseInt(expiration));
+                    if (result) {
+                        addConsoleMessage(`Données stockées avec expiration (${expiration} min): ${key}`, 'success');
+                    }
+                } else {
+                    const result = LocalStorageAPI.set(key, parsedValue);
+                    if (result) {
+                        addConsoleMessage(`Données stockées: ${key}`, 'success');
+                    }
+                }
+
+                refreshDisplay();
+                document.getElementById('storageResult').innerHTML = '<div class="alert alert-success">✅ Données stockées avec succès</div>';
+            } catch (error) {
+                addConsoleMessage(`Erreur: ${error.message}`, 'error');
+                document.getElementById('storageResult').innerHTML = `<div class="alert alert-danger">❌ Erreur: ${error.message}</div>`;
+            }
+        });
+
+        /**
+         * Charge une clé
+         */
+        function loadKey() {
+            const key = document.getElementById('storageKey').value.trim();
+            if (!key) {
+                addConsoleMessage('Veuillez entrer une clé', 'warning');
+                return;
+            }
+
+            const value = LocalStorageAPI.get(key);
+            if (value === null) {
+                addConsoleMessage(`Clé non trouvée: ${key}`, 'warning');
+                document.getElementById('storageResult').innerHTML = '<div class="alert alert-warning">⚠️ Clé non trouvée</div>';
+                return;
+            }
+
+            document.getElementById('storageValue').value = JSON.stringify(value, null, 2);
+            addConsoleMessage(`Clé chargée: ${key}`, 'success');
+            document.getElementById('storageResult').innerHTML = '<div class="alert alert-info">ℹ️ Données chargées dans le champ valeur</div>';
+        }
+
+        /**
+         * Supprime une clé
+         */
+        function deleteKey() {
+            const key = document.getElementById('storageKey').value.trim();
+            if (!key) {
+                addConsoleMessage('Veuillez entrer une clé', 'warning');
+                return;
+            }
+
+            const result = LocalStorageAPI.remove(key);
+            if (result) {
+                addConsoleMessage(`Clé supprimée: ${key}`, 'success');
+                document.getElementById('storageResult').innerHTML = '<div class="alert alert-success">✅ Clé supprimée</div>';
+                refreshDisplay();
+            } else {
+                addConsoleMessage(`Erreur lors de la suppression: ${key}`, 'error');
+                document.getElementById('storageResult').innerHTML = '<div class="alert alert-danger">❌ Erreur lors de la suppression</div>';
+            }
+        }
+
+        /**
+         * Exporte les données
+         */
+        function exportData() {
+            try {
+                const data = LocalStorageAPI.export();
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(dataBlob);
+                link.download = `localStorage_backup_${new Date().toISOString().slice(0, 10)}.json`;
+                link.click();
+                
+                addConsoleMessage('Données exportées avec succès', 'success');
+            } catch (error) {
+                addConsoleMessage(`Erreur d'export: ${error.message}`, 'error');
+            }
+        }
+
+        /**
+         * Efface toutes les données
+         */
+        function clearAllData() {
+            if (confirm('⚠️ Êtes-vous sûr de vouloir effacer toutes les données ?')) {
+                LocalStorageAPI.clear();
+                addConsoleMessage('Toutes les données ont été effacées', 'warning');
+                refreshDisplay();
+            }
+        }
+
+        /**
+         * Test de performance
+         */
+        function runPerformanceTest() {
+            addConsoleMessage('Démarrage du test de performance...', 'info');
+            
+            const startTime = performance.now();
+            const testData = Array(100).fill(null).map((_, i) => ({
+                id: i,
+                data: 'x'.repeat(100)
+            }));
+
+            // Test d'écriture
+            const writeStart = performance.now();
+            for (let i = 0; i < 100; i++) {
+                LocalStorageAPI.set(`perf_test_${i}`, testData[i]);
+            }
+            const writeTime = performance.now() - writeStart;
+
+            // Test de lecture
+            const readStart = performance.now();
+            for (let i = 0; i < 100; i++) {
+                LocalStorageAPI.get(`perf_test_${i}`);
+            }
+            const readTime = performance.now() - readStart;
+
+            // Nettoyage
+            for (let i = 0; i < 100; i++) {
+                LocalStorageAPI.remove(`perf_test_${i}`);
+            }
+
+            const totalTime = performance.now() - startTime;
+            
+            addConsoleMessage(`Performance: ${writeTime.toFixed(2)}ms écriture, ${readTime.toFixed(2)}ms lecture, ${totalTime.toFixed(2)}ms total`, 'success');
+        }
+
+        /**
+         * Test d'expiration
+         */
+        function testExpiration() {
+            addConsoleMessage('Test d\'expiration: création d\'une donnée avec 1 minute d\'expiration...', 'info');
+            
+            LocalStorageAPI.api.setItemWithExpiration('expiration_test', 'Cette donnée expirera dans 1 minute', 1);
+            
+            setTimeout(() => {
+                const value = LocalStorageAPI.get('expiration_test');
+                if (value === null) {
+                    addConsoleMessage('✅ Test d\'expiration: la donnée a expiré comme prévu', 'success');
+                } else {
+                    addConsoleMessage('⚠️ Test d\'expiration: la donnée n\'a pas expiré', 'warning');
+                }
+            }, 65000); // Vérifier après 65 secondes
+        }
+
+        /**
+         * Affiche l'aide console
+         */
+        function showConsoleHelp() {
+            addConsoleMessage('Commandes disponibles dans la console:', 'info');
+            addConsoleMessage('LocalStorageAPI.set(key, value) - Stocker une valeur', 'info');
+            addConsoleMessage('LocalStorageAPI.get(key) - Récupérer une valeur', 'info');
+            addConsoleMessage('LocalStorageAPI.remove(key) - Supprimer une valeur', 'info');
+            addConsoleMessage('LocalStorageAPI.stats() - Voir les statistiques', 'info');
+            addConsoleMessage('LocalStorageAPI.search(term) - Rechercher', 'info');
+        }
+
+        /**
+         * Efface la console
+         */
+        function clearConsole() {
+            document.getElementById('consoleOutput').innerHTML = '<div>🚀 Console effacée - Prête pour de nouveaux tests</div>';
+        }
+
+        /**
+         * Rafraîchit tout l'affichage
+         */
+        function refreshDisplay() {
+            refreshStats();
+            refreshKeysList();
+        }
+
+        // Initialisation au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            refreshDisplay();
+            addConsoleMessage('Démonstration LocalStorage API initialisée', 'success');
+            
+            // Ajouter des données exemple si aucune donnée n'existe
+            if (LocalStorageAPI.stats().totalKeys === 0) {
+                setTimeout(() => {
+                    addConsoleMessage('Aucune donnée trouvée - ajout de données exemple...', 'info');
+                    addSampleData();
+                }, 1000);
+            }
+        });
+
+        // Recherche en temps réel
+        document.getElementById('searchInput').addEventListener('input', function() {
+            if (this.value.trim() === '') {
+                refreshKeysList();
+            } else {
+                searchKeys();
+            }
+        });
+    </script>
+</body>
+</html>

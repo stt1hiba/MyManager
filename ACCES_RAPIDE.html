@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accès Rapide - MyManager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .link-box {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .link-box:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        
+        .link-label {
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .link-value {
+            color: #667eea;
+            word-break: break-all;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: transform 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            margin-left: 10px;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        
+        .info-box strong {
+            color: #1976D2;
+        }
+        
+        .method {
+            margin-bottom: 25px;
+        }
+        
+        .method-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .method-title::before {
+            content: "▶";
+            margin-right: 10px;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Accès Rapide</h1>
+        <p class="subtitle">MyManager - Application Airbnb Backoffice</p>
+        
+        <div class="method">
+            <div class="method-title">Méthode 1 : Accès Direct</div>
+            <div class="link-box">
+                <div class="link-label">Application de connexion</div>
+                <div class="link-value" id="directLink"></div>
+                <a href="index.html" class="btn">Ouvrir l'application</a>
+            </div>
+        </div>
+        
+        <div class="method">
+            <div class="method-title">Méthode 2 : Serveur Local</div>
+            <div class="link-box">
+                <div class="link-label">Avec serveur (si démarré)</div>
+                <div class="link-value">http://localhost:8000/index.html</div>
+                <a href="http://localhost:8000/index.html" class="btn btn-secondary" target="_blank">Essayer</a>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <strong>💡 Astuce :</strong> Pour démarrer un serveur local, double-cliquez sur <code>START.bat</code> ou exécutez dans un terminal :<br><br>
+            <code style="background: #fff; padding: 5px 10px; border-radius: 5px; display: inline-block; margin-top: 5px;">
+                python -m http.server 8000
+            </code>
+        </div>
+        
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #dee2e6; text-align: center;">
+            <p style="color: #666; font-size: 14px;">
+                <strong>Identifiants de test :</strong><br>
+                Admin: <code>admin</code> / <code>admin</code><br>
+                Client: <code>client</code> / <code>client</code>
+            </p>
+        </div>
+    </div>
+    
+    <style>
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .status.online {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status.offline {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .status.warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+    </style>
+    <script>
+        // Afficher le chemin local
+        const currentPath = window.location.href;
+        const pathParts = currentPath.split('/');
+        pathParts.pop(); // Retirer ACCES_RAPIDE.html
+        const basePath = pathParts.join('/');
+        
+        // Mettre à jour le lien direct
+        const directLinkElement = document.getElementById('directLink');
+        directLinkElement.textContent = basePath + '/index.html';
+        directLinkElement.href = basePath + '/index.html';
+        
+        // Fonction pour vérifier la disponibilité d'une URL
+        async function checkServer(url, port) {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3000);
+            
+            try {
+                const response = await fetch(`${url}:${port}/health`, {
+                    method: 'GET',
+                    mode: 'cors',
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+                return response.ok;
+            } catch (error) {
+                console.error(`Erreur de connexion à ${url}:${port}`, error);
+                return false;
+            }
+        }
+        
+        // Fonction pour afficher le statut
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.createElement('div');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            document.querySelector('.container').appendChild(statusDiv);
+            return statusDiv;
+        }
+        
+        // Vérifier les différents serveurs
+        async function checkServers() {
+            const servers = [
+                { name: 'Serveur Local', url: 'http://localhost', port: '8000' },
+                { name: 'Serveur de Développement', url: 'https://dev.mymanager.com', port: '443' },
+                { name: 'Serveur de Production', url: 'https://api.mymanager.com', port: '443' }
+            ];
+            
+            for (const server of servers) {
+                const isOnline = await checkServer(server.url, server.port);
+                const status = isOnline ? 'online' : 'offline';
+                showStatus(
+                    `${server.name} (${server.url}:${server.port}): ${isOnline ? 'En ligne' : 'Hors ligne'}`,
+                    status
+                );
+            }
+            
+            // Vérifier la connexion Internet
+            const hasInternet = await checkServer('https://www.google.com', '443');
+            if (!hasInternet) {
+                showStatus('Attention: Pas de connexion Internet détectée', 'warning');
+            } else {
+                showStatus('Connexion Internet: Active', 'online');
+            }
+        }
+        
+        // Démarrer la vérification des serveurs
+        document.addEventListener('DOMContentLoaded', checkServers);
+    </script>
+</body>
+</html>
+

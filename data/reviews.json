@@ -1,0 +1,200 @@
+[
+    {
+        "id": 1,
+        "propertyId": 1,
+        "userId": 1,
+        "rating": 5,
+        "comment": "Riad magnifique, très bien situé dans la médina. L'hôte était très accueillant!",
+        "date": "2024-09-15",
+        "helpful": 12
+    },
+    {
+        "id": 2,
+        "propertyId": 1,
+        "userId": 11,
+        "rating": 5,
+        "comment": "Expérience inoubliable! La piscine sur le toit avec vue sur l'Atlas est spectaculaire.",
+        "date": "2024-09-13",
+        "helpful": 8
+    },
+    {
+        "id": 3,
+        "propertyId": 2,
+        "userId": 2,
+        "rating": 4,
+        "comment": "Appartement moderne et propre. Vue magnifique sur l'océan.",
+        "date": "2025-01-18",
+        "helpful": 5
+    },
+    {
+        "id": 4,
+        "propertyId": 3,
+        "userId": 12,
+        "rating": 5,
+        "comment": "Villa parfaite pour des vacances en famille. Accès direct à la plage!",
+        "date": "2024-08-31",
+        "helpful": 15
+    },
+    {
+        "id": 5,
+        "propertyId": 3,
+        "userId": 3,
+        "rating": 5,
+        "comment": "Endroit paradisiaque, service impeccable. Je recommande vivement!",
+        "date": "2024-12-22",
+        "helpful": 10
+    },
+    {
+        "id": 6,
+        "propertyId": 4,
+        "userId": 4,
+        "rating": 4,
+        "comment": "Dar authentique au cœur de la médina de Fès. Architecture magnifique.",
+        "date": "2024-12-06",
+        "helpful": 7
+    },
+    {
+        "id": 7,
+        "propertyId": 4,
+        "userId": 2,
+        "rating": 5,
+        "comment": "Séjour merveilleux dans cette maison traditionnelle. Très bien restaurée.",
+        "date": "2024-12-09",
+        "helpful": 6
+    },
+    {
+        "id": 8,
+        "propertyId": 5,
+        "userId": 5,
+        "rating": 4,
+        "comment": "Studio pratique et bien situé. Parfait pour un séjour professionnel.",
+        "date": "2025-01-29",
+        "helpful": 4
+    },
+    {
+        "id": 9,
+        "propertyId": 5,
+        "userId": 14,
+        "rating": 4,
+        "comment": "Petit mais fonctionnel. Bon rapport qualité-prix.",
+        "date": "2024-11-14",
+        "helpful": 3
+    },
+    {
+        "id": 10,
+        "propertyId": 6,
+        "userId": 2,
+        "rating": 5,
+        "comment": "Chalet chaleureux parfait pour les vacances d'hiver. Cheminée très agréable!",
+        "date": "2024-01-20",
+        "helpful": 9
+    },
+    {
+        "id": 11,
+        "propertyId": 7,
+        "userId": 6,
+        "rating": 5,
+        "comment": "Penthouse luxueux avec des équipements de premier ordre. Terrasse incroyable!",
+        "date": "2024-03-25",
+        "helpful": 11
+    },
+    {
+        "id": 12,
+        "propertyId": 7,
+        "userId": 15,
+        "rating": 5,
+        "comment": "Service exceptionnel, vue panoramique. Un séjour de rêve!",
+        "date": "2024-12-31",
+        "helpful": 13
+    },
+    {
+        "id": 13,
+        "propertyId": 8,
+        "userId": 7,
+        "rating": 5,
+        "comment": "Chefchaouen est magnifique et ce riad est parfait pour en profiter!",
+        "date": "2025-01-13",
+        "helpful": 10
+    },
+    {
+        "id": 14,
+        "propertyId": 8,
+        "userId": 3,
+        "rating": 4,
+        "comment": "Très beau riad, décoration soignée. Petit-déjeuner délicieux.",
+        "date": "2024-06-15",
+        "helpful": 8
+    },
+    {
+        "id": 15,
+        "propertyId": 9,
+        "userId": 8,
+        "rating": 4,
+        "comment": "Appartement spacieux, bien équipé. Proche de tout.",
+        "date": "2024-11-28",
+        "helpful": 6
+    },
+    {
+        "id": 16,
+        "propertyId": 9,
+        "userId": 3,
+        "rating": 5,
+        "comment": "Vue sur la mer superbe. Tanger est une ville fascinante!",
+        "date": "2024-07-10",
+        "helpful": 7
+    },
+    {
+        "id": 17,
+        "propertyId": 10,
+        "userId": 9,
+        "rating": 5,
+        "comment": "Villa de luxe absolue! Spa privé, personnel aux petits soins. Parfait!",
+        "date": "2025-02-22",
+        "helpful": 18
+    },
+    {
+        "id": 18,
+        "propertyId": 10,
+        "userId": 13,
+        "rating": 5,
+        "comment": "Expérience 5 étoiles dans la palmeraie. Inoubliable!",
+        "date": "2024-07-23",
+        "helpful": 14
+    },
+    {
+        "id": 19,
+        "propertyId": 11,
+        "userId": 10,
+        "rating": 5,
+        "comment": "Loft moderne en plein centre. Design industriel très réussi.",
+        "date": "2025-01-12",
+        "helpful": 5
+    },
+    {
+        "id": 20,
+        "propertyId": 11,
+        "userId": 1,
+        "rating": 4,
+        "comment": "Emplacement idéal pour découvrir Casablanca. Confortable.",
+        "date": "2024-05-20",
+        "helpful": 4
+    },
+    {
+        "id": 21,
+        "propertyId": 12,
+        "userId": 1,
+        "rating": 5,
+        "comment": "Point de départ idéal pour explorer le désert. Hôtes formidables!",
+        "date": "2024-10-16",
+        "helpful": 9
+    },
+    {
+        "id": 22,
+        "propertyId": 12,
+        "userId": 2,
+        "rating": 4,
+        "comment": "Maison d'hôtes authentique. Les excursions dans le désert sont incroyables!",
+        "date": "2024-04-15",
+        "helpful": 8
+    }
+]

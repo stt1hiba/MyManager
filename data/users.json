@@ -1,0 +1,167 @@
+[
+    {
+        "id": 1,
+        "name": "Ahmed El Mansouri",
+        "email": "ahmed.elmansouri@email.com",
+        "phone": "+212 6 12 34 56 78",
+        "nationality": "Marocaine",
+        "joinDate": "2023-05-15",
+        "totalBookings": 3,
+        "totalSpent": 17400,
+        "avatar": "https://i.pravatar.cc/150?img=12"
+    },
+    {
+        "id": 2,
+        "name": "Sophie Martin",
+        "email": "sophie.martin@email.fr",
+        "phone": "+33 6 78 90 12 34",
+        "nationality": "Française",
+        "joinDate": "2023-08-22",
+        "totalBookings": 2,
+        "totalSpent": 7700,
+        "avatar": "https://i.pravatar.cc/150?img=5"
+    },
+    {
+        "id": 3,
+        "name": "Youssef Bennis",
+        "email": "youssef.bennis@email.com",
+        "phone": "+212 6 23 45 67 89",
+        "nationality": "Marocaine",
+        "joinDate": "2023-03-10",
+        "totalBookings": 2,
+        "totalSpent": 18750,
+        "avatar": "https://i.pravatar.cc/150?img=33"
+    },
+    {
+        "id": 4,
+        "name": "Maria Rodriguez",
+        "email": "maria.rodriguez@email.es",
+        "phone": "+34 6 12 34 56 78",
+        "nationality": "Espagnole",
+        "joinDate": "2023-06-18",
+        "totalBookings": 2,
+        "totalSpent": 2800,
+        "avatar": "https://i.pravatar.cc/150?img=9"
+    },
+    {
+        "id": 5,
+        "name": "Fatima Zahra",
+        "email": "fatima.zahra@email.com",
+        "phone": "+212 6 34 56 78 90",
+        "nationality": "Marocaine",
+        "joinDate": "2023-09-05",
+        "totalBookings": 1,
+        "totalSpent": 1200,
+        "avatar": "https://i.pravatar.cc/150?img=25"
+    },
+    {
+        "id": 6,
+        "name": "James Anderson",
+        "email": "james.anderson@email.com",
+        "phone": "+44 7 12 34 56 78",
+        "nationality": "Britannique",
+        "joinDate": "2023-07-12",
+        "totalBookings": 1,
+        "totalSpent": 18000,
+        "avatar": "https://i.pravatar.cc/150?img=14"
+    },
+    {
+        "id": 7,
+        "name": "Karim Alaoui",
+        "email": "karim.alaoui@email.com",
+        "phone": "+212 6 45 67 89 01",
+        "nationality": "Marocaine",
+        "joinDate": "2023-04-20",
+        "totalBookings": 1,
+        "totalSpent": 4550,
+        "avatar": "https://i.pravatar.cc/150?img=52"
+    },
+    {
+        "id": 8,
+        "name": "Emma Johnson",
+        "email": "emma.johnson@email.com",
+        "phone": "+1 555 123 4567",
+        "nationality": "Américaine",
+        "joinDate": "2023-10-08",
+        "totalBookings": 1,
+        "totalSpent": 5250,
+        "avatar": "https://i.pravatar.cc/150?img=23"
+    },
+    {
+        "id": 9,
+        "name": "Hassan Benjelloun",
+        "email": "hassan.benj@email.com",
+        "phone": "+212 6 56 78 90 12",
+        "nationality": "Marocaine",
+        "joinDate": "2023-11-15",
+        "totalBookings": 1,
+        "totalSpent": 17500,
+        "avatar": "https://i.pravatar.cc/150?img=68"
+    },
+    {
+        "id": 10,
+        "name": "Laura Weber",
+        "email": "laura.weber@email.de",
+        "phone": "+49 176 12 34 56 78",
+        "nationality": "Allemande",
+        "joinDate": "2023-12-01",
+        "totalBookings": 1,
+        "totalSpent": 2850,
+        "avatar": "https://i.pravatar.cc/150?img=32"
+    },
+    {
+        "id": 11,
+        "name": "Mehdi Tazi",
+        "email": "mehdi.tazi@email.com",
+        "phone": "+212 6 67 89 01 23",
+        "nationality": "Marocaine",
+        "joinDate": "2023-08-05",
+        "totalBookings": 1,
+        "totalSpent": 8400,
+        "avatar": "https://i.pravatar.cc/150?img=56"
+    },
+    {
+        "id": 12,
+        "name": "Olivia Smith",
+        "email": "olivia.smith@email.com",
+        "phone": "+1 555 987 6543",
+        "nationality": "Américaine",
+        "joinDate": "2023-06-25",
+        "totalBookings": 1,
+        "totalSpent": 15000,
+        "avatar": "https://i.pravatar.cc/150?img=45"
+    },
+    {
+        "id": 13,
+        "name": "Mohammed Chraibi",
+        "email": "m.chraibi@email.com",
+        "phone": "+212 6 78 90 12 34",
+        "nationality": "Marocaine",
+        "joinDate": "2023-05-30",
+        "totalBookings": 1,
+        "totalSpent": 17500,
+        "avatar": "https://i.pravatar.cc/150?img=61"
+    },
+    {
+        "id": 14,
+        "name": "Isabella Rossi",
+        "email": "isabella.rossi@email.it",
+        "phone": "+39 333 12 34 567",
+        "nationality": "Italienne",
+        "joinDate": "2023-09-18",
+        "totalBookings": 1,
+        "totalSpent": 1200,
+        "avatar": "https://i.pravatar.cc/150?img=38"
+    },
+    {
+        "id": 15,
+        "name": "Pierre Dubois",
+        "email": "pierre.dubois@email.fr",
+        "phone": "+33 6 45 67 89 01",
+        "nationality": "Française",
+        "joinDate": "2023-10-22",
+        "totalBookings": 1,
+        "totalSpent": 18000,
+        "avatar": "https://i.pravatar.cc/150?img=15"
+    }
+]

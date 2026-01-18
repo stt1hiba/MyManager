@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails Client - MyManager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand ms-3" href="dashboard.html">
+                <i class="fas fa-briefcase me-2"></i><span data-i18n="app.title">MyManager</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <div class="dropdown me-3">
+                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-globe me-1"></i><span id="currentLanguage">Français</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="fr">🇫🇷 Français</a></li>
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="en">🇬🇧 English</a></li>
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="ar">🇲🇦 العربية</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-outline-light" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt me-1"></i><span data-i18n="nav.logout">Déconnexion</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Détails du Client</h2>
+                    <div>
+                        <button class="btn btn-primary me-2" onclick="exportToPDF('detailsContent')">
+                            <i class="fas fa-file-pdf me-1"></i>
+                            <span data-i18n="common.exportPDF">Exporter PDF</span>
+                        </button>
+                        <a href="clients.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Retour
+                        </a>
+                    </div>
+                </div>
+
+                <div id="detailsContent" class="details-card">
+                    <h3>Informations du Client</h3>
+                    <div id="clientDetails">
+                        <div class="detail-row">
+                            <div class="detail-label">ID:</div>
+                            <div class="detail-value" id="clientId">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label" data-i18n="clients.name">Nom:</div>
+                            <div class="detail-value" id="clientName">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label" data-i18n="clients.email">Email:</div>
+                            <div class="detail-value" id="clientEmail">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label" data-i18n="clients.phone">Téléphone:</div>
+                            <div class="detail-value" id="clientPhone">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label" data-i18n="clients.company">Entreprise:</div>
+                            <div class="detail-value" id="clientCompany">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label" data-i18n="clients.city">Ville:</div>
+                            <div class="detail-value" id="clientCity">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label" data-i18n="clients.orders">Nombre de commandes:</div>
+                            <div class="detail-value" id="clientOrders">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/localStorageAPI.js"></script>
+    <script src="js/localStorageIntegration.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        async function loadClientDetails() {
+            await dataManager.loadAllData();
+            const urlParams = new URLSearchParams(window.location.search);
+            const clientId = urlParams.get('id');
+            
+            if (!clientId) {
+                window.location.href = 'clients.html';
+                return;
+            }
+
+            const client = dataManager.getItemById('clients', clientId);
+            if (!client) {
+                window.location.href = 'clients.html';
+                return;
+            }
+
+            document.getElementById('clientId').textContent = client.id;
+            document.getElementById('clientName').textContent = client.name;
+            document.getElementById('clientEmail').textContent = client.email;
+            document.getElementById('clientPhone').textContent = client.phone;
+            document.getElementById('clientCompany').textContent = client.company || 'Aucune';
+            document.getElementById('clientCity').textContent = client.city;
+            document.getElementById('clientOrders').innerHTML = `<span class="badge bg-info">${client.ordersCount || 0}</span>`;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadClientDetails);
+    </script>
+</body>
+</html>

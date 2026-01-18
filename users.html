@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utilisateurs - MyManager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <button class="btn btn-link text-white" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a class="navbar-brand ms-3" href="dashboard.html">
+                <i class="fas fa-briefcase me-2"></i>
+                <span data-i18n="app.title">MyManager</span>
+            </a>
+            
+            <div class="ms-auto d-flex align-items-center">
+                <div class="dropdown me-3">
+                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-globe me-1"></i>
+                        <span id="currentLanguage">Français</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="fr">🇫🇷 Français</a></li>
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="en">🇬🇧 English</a></li>
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="ar">🇲🇦 العربية</a></li>
+                    </ul>
+                </div>
+                
+                <button class="btn btn-outline-light" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt me-1"></i>
+                    <span data-i18n="nav.logout">Déconnexion</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="fas fa-chart-line me-2"></i>
+                                <span data-i18n="sidebar.dashboard">Tableau de bord</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="users.html">
+                                <i class="fas fa-users me-2"></i>
+                                <span data-i18n="sidebar.users">Utilisateurs</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">
+                                <i class="fas fa-box me-2"></i>
+                                <span data-i18n="sidebar.products">Produits</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="orders.html">
+                                <i class="fas fa-shopping-cart me-2"></i>
+                                <span data-i18n="sidebar.orders">Commandes</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="clients.html">
+                                <i class="fas fa-user-tie me-2"></i>
+                                <span data-i18n="sidebar.clients">Clients</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="invoices.html">
+                                <i class="fas fa-file-invoice me-2"></i>
+                                <span data-i18n="sidebar.invoices">Factures</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2" data-i18n="users.title">Gestion des Utilisateurs</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button class="btn btn-sm btn-success me-2" id="exportBtn">
+                            <i class="fas fa-file-excel me-1"></i>
+                            <span data-i18n="users.export">Exporter CSV</span>
+                        </button>
+                        <button class="btn btn-sm btn-primary" id="addBtn">
+                            <i class="fas fa-plus me-1"></i>
+                            <span data-i18n="users.add">Ajouter un utilisateur</span>
+                        </button>
+                    </div>
+                </div>
+
+                
+                <div class="filters-section">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="search-wrapper">
+                                <i class="fas fa-search"></i>
+                                <input type="text" class="form-control" id="searchInput" data-i18n="users.search" placeholder="Rechercher...">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="statusFilter">
+                                <option value="all" data-i18n="users.all">Tous</option>
+                                <option value="active" data-i18n="users.active">Actif</option>
+                                <option value="inactive" data-i18n="users.inactive">Inactif</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="cityFilter">
+                                <option value="all">Toutes les villes</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="sortSelect">
+                                <option value="name-asc">Nom (A-Z)</option>
+                                <option value="name-desc">Nom (Z-A)</option>
+                                <option value="email-asc">Email (A-Z)</option>
+                                <option value="email-desc">Email (Z-A)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th data-i18n="users.name">Nom</th>
+                                        <th data-i18n="users.email">Email</th>
+                                        <th data-i18n="users.phone">Téléphone</th>
+                                        <th data-i18n="users.city">Ville</th>
+                                        <th data-i18n="users.status">Statut</th>
+                                        <th data-i18n="users.actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+
+                        
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div>
+                                <span data-i18n="common.showing">Affichage</span>
+                                <span id="showingInfo">0-0 sur 0</span>
+                                <span data-i18n="common.entries">entrées</span>
+                            </div>
+                            <nav>
+                                <ul class="pagination mb-0" id="pagination">
+                                    
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    
+    <div class="modal fade" id="userModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Ajouter un utilisateur</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="userForm">
+                        <input type="hidden" id="userId">
+                        <div class="mb-3">
+                            <label for="userName" class="form-label" data-i18n="users.name">Nom</label>
+                            <input type="text" class="form-control" id="userName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userUsername" class="form-label" data-i18n="users.username">Nom d'utilisateur</label>
+                            <input type="text" class="form-control" id="userUsername" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userEmail" class="form-label" data-i18n="users.email">Email</label>
+                            <input type="email" class="form-control" id="userEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userPhone" class="form-label" data-i18n="users.phone">Téléphone</label>
+                            <input type="tel" class="form-control" id="userPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userCity" class="form-label" data-i18n="users.city">Ville</label>
+                            <input type="text" class="form-control" id="userCity" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userStatus" class="form-label" data-i18n="users.status">Statut</label>
+                            <select class="form-select" id="userStatus" required>
+                                <option value="active" data-i18n="users.active">Actif</option>
+                                <option value="inactive" data-i18n="users.inactive">Inactif</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="common.cancel">Annuler</button>
+                    <button type="button" class="btn btn-primary" id="saveBtn" data-i18n="common.save">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/localStorageAPI.js"></script>
+    <script src="js/localStorageIntegration.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

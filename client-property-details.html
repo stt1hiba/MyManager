@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails Logement - MyManager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-primary fw-bold" href="client-dashboard.html">
+                <i class="fas fa-airbnb me-2"></i>MyManager
+            </a>
+            <div class="ms-auto">
+                <button class="btn btn-outline-dark rounded-pill" onclick="history.back()">
+                    <i class="fas fa-arrow-left me-2"></i>Retour
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 80px;">
+        
+        <div id="loading" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+        </div>
+
+        
+        <div id="property-content" class="d-none pb-5">
+            
+            <h1 class="h2 fw-bold mb-3" id="propTitle">Titre du logement</h1>
+            <p class="text-muted" id="propLocation"><i class="fas fa-map-marker-alt me-1"></i> Ville, Pays</p>
+
+            
+            <div class="row g-2 mb-4 rounded-4 overflow-hidden" style="height: 400px;">
+                <div class="col-md-6 h-100">
+                    <img id="propImgMain" src="" class="w-100 h-100 object-fit-cover" alt="Main" style="object-fit: cover;">
+                </div>
+                <div class="col-md-6 h-100">
+                    <div class="row g-2 h-50 mb-2">
+                        <div class="col-6 h-100"><img src="https://images.unsplash.com/photo-1616594039964-40891a904d0f?w=500&q=80" class="w-100 h-100 object-fit-cover" alt="1" style="object-fit: cover;"></div>
+                        <div class="col-6 h-100"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500&q=80" class="w-100 h-100 object-fit-cover" alt="2" style="object-fit: cover;"></div>
+                    </div>
+                    <div class="row g-2 h-50">
+                        <div class="col-6 h-100"><img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=500&q=80" class="w-100 h-100 object-fit-cover" alt="3" style="object-fit: cover;"></div>
+                        <div class="col-6 h-100"><img src="https://images.unsplash.com/photo-1584622050111-993a426fbf0a?w=500&q=80" class="w-100 h-100 object-fit-cover" alt="4" style="object-fit: cover;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="propGalleryExtra" class="row g-2 mb-4"></div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="d-flex justify-content-between border-bottom pb-4 mb-4">
+                        <div>
+                            <h3 class="h4">Logement entier : <span id="propType">Type</span></h3>
+                            <p class="mb-0 text-muted" id="propSpecs">X voyageurs · X chambres · X lits · X sdb</p>
+                        </div>
+                        <div class="rounded-circle bg-light p-3">
+                             <i class="fas fa-home fa-2x text-muted"></i>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 border-bottom pb-4">
+                        <h4 class="h5 mb-3">Ce que propose ce logement</h4>
+                        <div class="row row-cols-2 g-3">
+                            <div class="col"><i class="fas fa-wifi me-3 text-muted"></i>Wifi rapide</div>
+                            <div class="col"><i class="fas fa-parking me-3 text-muted"></i>Parking gratuit</div>
+                            <div class="col"><i class="fas fa-tv me-3 text-muted"></i>TV HD</div>
+                            <div class="col"><i class="fas fa-snowflake me-3 text-muted"></i>Climatisation</div>
+                            <div class="col"><i class="fas fa-kitchen-set me-3 text-muted"></i>Cuisine équipée</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="h5 mb-3">Description</h4>
+                        <p class="text-muted">Profitez de ce logement élégant et central. Idéal pour les familles ou les groupes d'amis. Proche de toutes commodités et des transports en commun. Un véritable havre de paix au cœur de la ville. Les arrivées se font à partir de 15h et les départs avant 11h.</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="h5 mb-3">Réservations récentes pour ce logement</h4>
+                        <div id="propertyBookings"></div>
+                    </div>
+                </div>
+
+                
+                <div class="col-lg-4">
+                    <div class="card shadow border-0 rounded-4 sticky-top" style="top: 100px;">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-end mb-4">
+                                <div><span class="fs-4 fw-bold" id="propPrice">0€</span> <span class="text-muted">par nuit</span></div>
+                                <div class="small text-muted"><i class="fas fa-star text-danger"></i> 4.85 · 12 avis</div>
+                            </div>
+
+                            <form id="bookingForm" onsubmit="handleBooking(event)">
+                                <div class="row g-0 border rounded-3 mb-3">
+                                    <div class="col-6 border-end p-2">
+                                        <label class="small fw-bold text-uppercase d-block">Arrivée</label>
+                                        <input type="date" class="form-control border-0 p-0 shadow-none" id="checkin" required onchange="updateTotal()">
+                                    </div>
+                                    <div class="col-6 p-2">
+                                        <label class="small fw-bold text-uppercase d-block">Départ</label>
+                                        <input type="date" class="form-control border-0 p-0 shadow-none" id="checkout" required onchange="updateTotal()">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3 border rounded-3 p-2">
+                                    <label class="small fw-bold text-uppercase d-block">Voyageurs</label>
+                                    <select class="form-select border-0 p-0 shadow-none" id="guests">
+                                        <option value="1">1 voyageur</option>
+                                        <option value="2">2 voyageurs</option>
+                                        <option value="3">3 voyageurs</option>
+                                        <option value="4">4 voyageurs</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100 btn-lg rounded-3 mb-3 bg-gradient">Réserver</button>
+                                
+                                <div class="text-center small text-muted mb-3">Aucun montant ne sera débité pour le moment</div>
+
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-decoration-underline" id="priceCalculation">0€ x 0 nuits</span>
+                                    <span id="subTotal">0€</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-decoration-underline">Frais de service</span>
+                                    <span id="serviceFee">0€</span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between fw-bold fs-5">
+                                    <span>Total</span>
+                                    <span id="totalPrice">0€</span>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="bookingToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="fas fa-check-circle me-2"></i> Réservation confirmée avec succès !
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/localStorageAPI.js"></script>
+    <script src="js/localStorageIntegration.js"></script>
+    <script src="js/client-property-details.js"></script>
+</body>
+</html>

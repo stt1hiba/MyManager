@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails Commande - MyManager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand ms-3" href="dashboard.html">
+                <i class="fas fa-briefcase me-2"></i><span data-i18n="app.title">MyManager</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <div class="dropdown me-3">
+                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-globe me-1"></i><span id="currentLanguage">Français</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="fr">🇫🇷 Français</a></li>
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="en">🇬🇧 English</a></li>
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="ar">🇲🇦 العربية</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-outline-light" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt me-1"></i><span data-i18n="nav.logout">Déconnexion</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Détails de la Commande</h2>
+                    <div>
+                        <button class="btn btn-primary me-2" onclick="exportToPDF('detailsContent')">
+                            <i class="fas fa-file-pdf me-1"></i>
+                            <span data-i18n="common.exportPDF">Exporter PDF</span>
+                        </button>
+                        <a href="orders.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Retour
+                        </a>
+                    </div>
+                </div>
+
+                <div id="detailsContent" class="details-card">
+                    <h3>Informations de la Commande</h3>
+                    <div id="orderDetails">
+                        <div class="detail-row">
+                            <span class="detail-label fw-bold" data-i18n="orders.id">ID :</span>
+                            <span class="detail-value" id="orderId">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label fw-bold" data-i18n="orders.client">Client :</span>
+                            <span class="detail-value" id="orderClient">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label fw-bold" data-i18n="orders.product">Produit :</span>
+                            <span class="detail-value" id="orderProduct">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label fw-bold">Prix unitaire :</span>
+                            <span class="detail-value" id="orderUnitPrice">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label fw-bold" data-i18n="orders.total">Total :</span>
+                            <span class="detail-value" id="orderTotal">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label fw-bold" data-i18n="orders.date">Date :</span>
+                            <span class="detail-value" id="orderDate">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label fw-bold" data-i18n="orders.status">Statut :</span>
+                            <span class="detail-value" id="orderStatus">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/localStorageAPI.js"></script>
+    <script src="js/localStorageIntegration.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        async function loadOrderDetails() {
+            await dataManager.loadAllData();
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('id');
+            
+            if (!orderId) {
+                window.location.href = 'orders.html';
+                return;
+            }
+
+            const order = dataManager.getItemById('orders', orderId);
+            if (!order) {
+                window.location.href = 'orders.html';
+                return;
+            }
+
+            const statusMap = {
+                'pending': { text: 'En attente', class: 'warning' },
+                'processing': { text: 'En cours', class: 'info' },
+                'shipped': { text: 'Expédiée', class: 'primary' },
+                'delivered': { text: 'Livrée', class: 'success' },
+                'cancelled': { text: 'Annulée', class: 'danger' }
+            };
+            const statusInfo = statusMap[order.status] || { text: order.status, class: 'secondary' };
+
+            document.getElementById('orderId').textContent = order.id;
+            document.getElementById('orderClient').textContent = order.clientName;
+            document.getElementById('orderProduct').textContent = order.productName;
+            document.getElementById('orderUnitPrice').textContent = formatCurrency(order.unitPrice);
+            document.getElementById('orderTotal').textContent = formatCurrency(order.total);
+            document.getElementById('orderDate').textContent = formatDate(order.date);
+            document.getElementById('orderStatus').innerHTML = `<span class="badge bg-${statusInfo.class}">${statusInfo.text}</span>`;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadOrderDetails);
+    </script>
+</body>
+</html>

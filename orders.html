@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commandes - MyManager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <button class="btn btn-link text-white" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <a class="navbar-brand ms-3" href="dashboard.html">
+                <i class="fas fa-briefcase me-2"></i><span data-i18n="app.title">MyManager</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <div class="dropdown me-3">
+                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-globe me-1"></i><span id="currentLanguage">Français</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="fr">🇫🇷 Français</a></li>
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="en">🇬🇧 English</a></li>
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="ar">🇲🇦 العربية</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-outline-light" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt me-1"></i><span data-i18n="nav.logout">Déconnexion</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-chart-line me-2"></i><span data-i18n="sidebar.dashboard">Tableau de bord</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="users.html"><i class="fas fa-users me-2"></i><span data-i18n="sidebar.users">Utilisateurs</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="products.html"><i class="fas fa-box me-2"></i><span data-i18n="sidebar.products">Produits</span></a></li>
+                        <li class="nav-item"><a class="nav-link active" href="orders.html"><i class="fas fa-shopping-cart me-2"></i><span data-i18n="sidebar.orders">Commandes</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="clients.html"><i class="fas fa-user-tie me-2"></i><span data-i18n="sidebar.clients">Clients</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="invoices.html"><i class="fas fa-file-invoice me-2"></i><span data-i18n="sidebar.invoices">Factures</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2" data-i18n="orders.title">Gestion des Commandes</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button class="btn btn-sm btn-success me-2" id="exportBtn"><i class="fas fa-file-excel me-1"></i><span data-i18n="orders.export">Exporter CSV</span></button>
+                        <button class="btn btn-sm btn-primary" id="addBtn"><i class="fas fa-plus me-1"></i><span data-i18n="orders.add">Ajouter une commande</span></button>
+                    </div>
+                </div>
+
+                <div class="filters-section">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="search-wrapper">
+                                <i class="fas fa-search"></i>
+                                <input type="text" class="form-control" id="searchInput" placeholder="Rechercher...">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="statusFilter">
+                                <option value="all" data-i18n="orders.all">Tous</option>
+                                <option value="pending" data-i18n="orders.pending">En attente</option>
+                                <option value="processing" data-i18n="orders.processing">En cours</option>
+                                <option value="shipped" data-i18n="orders.shipped">Expédiée</option>
+                                <option value="delivered" data-i18n="orders.delivered">Livrée</option>
+                                <option value="cancelled" data-i18n="orders.cancelled">Annulée</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="date" class="form-control" id="dateFilter" placeholder="Filtrer par date">
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="sortSelect">
+                                <option value="date-desc">Date (récent)</option>
+                                <option value="date-asc">Date (ancien)</option>
+                                <option value="total-desc">Total (décroissant)</option>
+                                <option value="total-asc">Total (croissant)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="orders.id">ID</th>
+                                        <th data-i18n="orders.client">Client</th>
+                                        <th data-i18n="orders.product">Produit</th>
+                                        <th data-i18n="orders.quantity">Quantité</th>
+                                        <th data-i18n="orders.total">Total</th>
+                                        <th data-i18n="orders.date">Date</th>
+                                        <th data-i18n="orders.status">Statut</th>
+                                        <th data-i18n="orders.actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ordersTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div><span data-i18n="common.showing">Affichage</span> <span id="showingInfo">0-0 sur 0</span> <span data-i18n="common.entries">entrées</span></div>
+                            <nav><ul class="pagination mb-0" id="pagination"></ul></nav>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal fade" id="orderModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Ajouter une commande</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="orderForm">
+                        <input type="hidden" id="orderId">
+                        <div class="mb-3">
+                            <label for="orderClient" class="form-label" data-i18n="orders.client">Client</label>
+                            <select class="form-select" id="orderClient" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="orderProduct" class="form-label" data-i18n="orders.product">Produit</label>
+                            <select class="form-select" id="orderProduct" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="orderQuantity" class="form-label" data-i18n="orders.quantity">Quantité</label>
+                            <input type="number" min="1" class="form-control" id="orderQuantity" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="orderDate" class="form-label" data-i18n="orders.date">Date</label>
+                            <input type="date" class="form-control" id="orderDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="orderStatus" class="form-label" data-i18n="orders.status">Statut</label>
+                            <select class="form-select" id="orderStatus" required>
+                                <option value="pending" data-i18n="orders.pending">En attente</option>
+                                <option value="processing" data-i18n="orders.processing">En cours</option>
+                                <option value="shipped" data-i18n="orders.shipped">Expédiée</option>
+                                <option value="delivered" data-i18n="orders.delivered">Livrée</option>
+                                <option value="cancelled" data-i18n="orders.cancelled">Annulée</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="common.cancel">Annuler</button>
+                    <button type="button" class="btn btn-primary" id="saveBtn" data-i18n="common.save">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/localStorageAPI.js"></script>
+    <script src="js/localStorageIntegration.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Client - MyManager</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        
+        <div class="bg-dark border-right" id="sidebar-wrapper">
+            <div class="sidebar-heading text-white">
+                <i class="fas fa-user me-2"></i> Espace Client
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="client-dashboard.html" class="list-group-item list-group-item-action bg-dark text-white active">
+                    <i class="fas fa-tachometer-alt me-2"></i> <span data-i18n="sidebar.dashboard">Tableau de bord</span>
+                </a>
+                <a href="client-orders.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-shopping-cart me-2"></i> <span data-i18n="client.my_orders">Mes Commandes</span>
+                </a>
+                <a href="client-invoices.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-file-invoice-dollar me-2"></i> <span data-i18n="client.my_invoices">Mes Factures</span>
+                </a>
+                <a href="client-profile.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-user-cog me-2"></i> <span data-i18n="client.my_profile">Mon Profil</span>
+                </a>
+            </div>
+        </div>
+        
+
+        
+        <div id="page-content-wrapper">
+            
+            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                <div class="container-fluid">
+                    <button class="btn btn-primary" id="menu-toggle"><i class="fas fa-bars"></i></button>
+                    <div class="ms-auto d-flex align-items-center">
+                        <div class="dropdown me-3">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+                                <i class="fas fa-globe"></i> FR
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" onclick="i18n.setLanguage('fr'); return false;">🇫🇷 Français</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="i18n.setLanguage('en'); return false;">🇬🇧 English</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="i18n.setLanguage('ar'); return false;">🇸🇦 العربية</a></li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-outline-danger" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="container-fluid p-4">
+                
+                <div class="row mb-5 justify-content-center">
+                    <div class="col-md-10">
+                        <div class="card shadow-sm rounded-pill p-2">
+                            <div class="card-body p-1">
+                                <div class="row g-2 align-items-center">
+                                    <div class="col-md-4 border-end">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control border-0 shadow-none" id="searchDest" placeholder="Où allez-vous ?">
+                                            <label for="searchDest" data-i18n="client.destination">Destination</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 border-end">
+                                        <div class="form-floating">
+                                            <input type="date" class="form-control border-0 shadow-none" id="searchDate">
+                                            <label for="searchDate" data-i18n="client.date">Date</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 border-end">
+                                        <div class="form-floating">
+                                            <input type="number" class="form-control border-0 shadow-none" id="searchGuests" placeholder="Voyageurs" min="1" value="1">
+                                            <label for="searchGuests" data-i18n="client.guests">Voyageurs</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 text-center">
+                                        <button class="btn btn-primary rounded-circle p-3 shadow" onclick="filterHouses()">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="d-flex gap-3 mb-4 overflow-auto pb-2 justify-content-center" id="categories-filter">
+                    <button class="btn btn-dark rounded-pill px-4" onclick="filterCategory('all')"><span data-i18n="properties.all">Tous</span></button>
+                    <button class="btn btn-outline-secondary rounded-pill px-4" onclick="filterCategory('House')"><i class="fas fa-home me-2"></i><span data-i18n="client.filter_house">Maison</span></button>
+                    <button class="btn btn-outline-secondary rounded-pill px-4" onclick="filterCategory('Apartment')"><i class="fas fa-building me-2"></i><span data-i18n="client.filter_apartment">Appartement</span></button>
+                    <button class="btn btn-outline-secondary rounded-pill px-4" onclick="filterCategory('Villa')"><i class="fas fa-swimming-pool me-2"></i><span data-i18n="client.filter_villa">Villa</span></button>
+                </div>
+
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-6 col-md-3">
+                                <label for="filterPriceMin" class="form-label">Prix min (MAD)</label>
+                                <input type="number" class="form-control" id="filterPriceMin" min="0" placeholder="0">
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label for="filterPriceMax" class="form-label">Prix max (MAD)</label>
+                                <input type="number" class="form-control" id="filterPriceMax" min="0" placeholder="3000">
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label for="filterRatingMin" class="form-label">Note min</label>
+                                <input type="number" class="form-control" id="filterRatingMin" min="0" max="5" step="0.1" placeholder="3.5">
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label for="filterCapacityMin" class="form-label">Capacité min</label>
+                                <input type="number" class="form-control" id="filterCapacityMin" min="1" placeholder="1">
+                            </div>
+                            <div class="col-12 text-end">
+                                <button class="btn btn-outline-primary" onclick="filterHouses()"><i class="fas fa-filter me-1"></i> Appliquer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="h4" data-i18n="client.available_stays">Logements disponibles</h2>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <span data-i18n="client.sort_by">Trier par</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="sortHouses('price-asc')"><span data-i18n="client.price_asc">Prix croissant</span></a></li>
+                            <li><a class="dropdown-item" href="#" onclick="sortHouses('price-desc')"><span data-i18n="client.price_desc">Prix décroissant</span></a></li>
+                            <li><a class="dropdown-item" href="#" onclick="sortHouses('rating-desc')">Note décroissante</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="sortHouses('rating-asc')">Note croissante</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="sortHouses('popularity-desc')">Popularité</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4" id="houses-grid">
+                    
+                    <div class="col-12 text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="d-flex justify-content-center mt-5">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination" id="pagination">
+                            
+                        </ul>
+                    </nav>
+                </div>
+            </main>
+        </div>
+        
+    </div>
+    
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="js/performance.js"></script>
+    <script src="js/i18n.js"></script>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/localStorageAPI.js"></script>
+    <script src="js/localStorageIntegration.js"></script>
+    <script src="js/client-dashboard.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

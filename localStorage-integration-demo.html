@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Démo LocalStorage API - MyManager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .demo-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+        .api-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-success { background-color: #28a745; }
+        .status-warning { background-color: #ffc107; }
+        .status-danger { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><i class="fas fa-database"></i> MyManager LocalStorage API</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="createManualBackup()"><i class="fas fa-save"></i> Sauvegarder</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="exportDataWithNewAPI()"><i class="fas fa-download"></i> Exporter</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            
+            <div class="col-md-3">
+                <div class="demo-section">
+                    <h5><i class="fas fa-cogs"></i> Contrôles</h5>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" onclick="loadDataFromAPIs()"><i class="fas fa-cloud-download-alt"></i> Charger depuis APIs</button>
+                        <button class="btn btn-success" onclick="saveData()"><i class="fas fa-save"></i> Sauvegarder LocalStorage</button>
+                        <button class="btn btn-info" onclick="loadData()"></i class="fas fa-folder-open"></i> Charger depuis LocalStorage</button>
+                        <button class="btn btn-warning" onclick="clearData()"><i class="fas fa-trash"></i> Vider les données</button>
+                        <button class="btn btn-secondary" onclick="showStats()"><i class="fas fa-chart-bar"></i> Afficher Stats</button>
+                    </div>
+                </div>
+
+                <div class="demo-section">
+                    <h5><i class="fas fa-info-circle"></i> Informations</h5>
+                    <div id="storage-info">
+                        
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="col-md-9">
+                <div class="demo-section">
+                    <h5><i class="fas fa-database"></i> Données chargées depuis les APIs</h5>
+                    
+                    
+                    <ul class="nav nav-tabs" id="dataTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="users-tab" data-bs-toggle="tab" data-bs-target="#users">Utilisateurs</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="products-tab" data-bs-toggle="tab" data-bs-target="#products">Produits</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="orders-tab" data-bs-toggle="tab" data-bs-target="#orders">Commandes</button>
+                        </li>
+                    </ul>
+
+                    
+                    <div class="tab-content mt-3" id="dataTabContent">
+                        <div class="tab-pane fade show active" id="users">
+                            <div id="users-content">
+                                <p class="text-muted">Cliquez sur "Charger depuis APIs" pour charger les données.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="products">
+                            <div id="products-content">
+                                <p class="text-muted">Cliquez sur "Charger depuis APIs" pour charger les données.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="orders">
+                            <div id="orders-content">
+                                <p class="text-muted">Cliquez sur "Charger depuis APIs" pour charger les données.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-section">
+                    <h5><i class="fas fa-chart-line"></i> Statistiques</h5>
+                    <div id="stats-content">
+                        
+                    </div>
+                </div>
+
+                <div class="demo-section">
+                    <h5><i class="fas fa-history"></i> Journal des modifications</h5>
+                    <div id="history-content">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/localStorageAPI.js"></script>
+    <script src="js/localStorageIntegration.js"></script>
+    <script>
+        let currentData = {
+            users: [],
+            products: [],
+            orders: []
+        };
+
+        /**
+         * Charge les données depuis les APIs
+         */
+        async function loadDataFromAPIs() {
+            try {
+                showLoading('Chargement des données depuis les APIs...');
+                
+                if (window.dataManager) {
+                    const success = await dataManager.loadAllAPIData();
+                    
+                    if (success) {
+                        currentData.users = dataManager.users;
+                        currentData.products = dataManager.products;
+                        currentData.orders = dataManager.orders;
+                        
+                        displayData();
+                        showStats();
+                        updateStorageInfo();
+                        
+                        showAlert('✅ Données chargées avec succès!', 'success');
+                    } else {
+                        showAlert('❌ Erreur lors du chargement des données.', 'danger');
+                    }
+                } else {
+                    showAlert('❌ DataManager non initialisé.', 'danger');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                showAlert(`❌ Erreur: ${error.message}`, 'danger');
+            }
+        }
+
+        /**
+         * Affiche les données dans les onglets
+         */
+        function displayData() {
+            // Afficher utilisateurs
+            const usersContent = document.getElementById('users-content');
+            if (currentData.users.length > 0) {
+                usersContent.innerHTML = `
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nom</th>
+                                    <th>Email</th>
+                                    <th>Téléphone</th>
+                                    <th>Entreprise</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${currentData.users.slice(0, 10).map(user => `
+                                    <tr>
+                                        <td>${user.id}</td>
+                                        <td>${user.name}</td>
+                                        <td>${user.email}</td>
+                                        <td>${user.phone || 'N/A'}</td>
+                                        <td>${user.company || 'N/A'}</td>
+                                        <td><span class="badge bg-${user.status === 'active' ? 'success' : 'secondary'}">${user.status}</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        <p class="text-muted">Affichage de 10 sur ${currentData.users.length} utilisateurs</p>
+                    </div>
+                `;
+            }
+
+            // Afficher produits
+            const productsContent = document.getElementById('products-content');
+            if (currentData.products.length > 0) {
+                productsContent.innerHTML = `
+                    <div class="row">
+                        ${currentData.products.slice(0, 8).map(product => `
+                            <div class="col-md-3 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6 class="card-title">${product.title.substring(0, 30)}${product.title.length > 30 ? '...' : ''}</h6>
+                                        <p class="card-text text-muted">${product.description.substring(0, 60)}${product.description.length > 60 ? '...' : ''}</p>
+                                        <p class="card-text">
+                                            <strong>Prix: ${product.price}€</strong><br>
+                                            <span class="badge bg-${product.status === 'available' ? 'success' : 'warning'}">${product.status}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <p class="text-muted">Affichage de 8 sur ${currentData.products.length} produits</p>
+                `;
+            }
+
+            // Afficher commandes
+            const ordersContent = document.getElementById('orders-content');
+            if (currentData.orders.length > 0) {
+                ordersContent.innerHTML = `
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Client</th>
+                                    <th>Email</th>
+                                    <th>Total</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${currentData.orders.slice(0, 10).map(order => `
+                                    <tr>
+                                        <td>${order.id}</td>
+                                        <td>${order.name}</td>
+                                        <td>${order.email}</td>
+                                        <td>${order.total}€</td>
+                                        <td><span class="badge bg-${
+                                            order.status === 'delivered' ? 'success' :
+                                            order.status === 'pending' ? 'warning' :
+                                            order.status === 'processing' ? 'info' : 'danger'
+                                        }">${order.status}</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        <p class="text-muted">Affichage de 10 sur ${currentData.orders.length} commandes</p>
+                    </div>
+                `;
+            }
+        }
+
+        /**
+         * Affiche les statistiques
+         */
+        function showStats() {
+            if (window.dataManager) {
+                const stats = dataManager.getDataStats();
+                const statsContent = document.getElementById('stats-content');
+                
+                statsContent.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-2">
+                            <div class="text-center">
+                                <h4>${stats.users.total}</h4>
+                                <small class="text-muted">Total Utilisateurs</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="text-center">
+                                <h4>${stats.users.active}</h4>
+                                <small class="text-muted">Actifs</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="text-center">
+                                <h4>${stats.products.total}</h4>
+                                <small class="text-muted">Total Produits</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="text-center">
+                                <h4>${stats.products.available}</h4>
+                                <small class="text-muted">Disponibles</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="text-center">
+                                <h4>${stats.orders.total}</h4>
+                                <small class="text-muted">Total Commandes</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="text-center">
+                                <h4>${stats.orders.pending}</h4>
+                                <small class="text-muted">En attente</small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        /**
+         * Sauvegarde les données dans LocalStorage
+         */
+        function saveData() {
+            if (window.dataManager) {
+                dataManager.saveToLocalStorage();
+                showAlert('✅ Données sauvegardées!', 'success');
+                updateStorageInfo();
+            }
+        }
+
+        /**
+         * Charge les données depuis LocalStorage
+         */
+        function loadData() {
+            if (window.dataManager) {
+                const success = dataManager.loadFromLocalStorage();
+                if (success) {
+                    currentData.users = dataManager.users;
+                    currentData.products = dataManager.products;
+                    currentData.orders = dataManager.orders;
+                    
+                    displayData();
+                    showStats();
+                    showAlert('✅ Données chargées!', 'success');
+                } else {
+                    showAlert('❌ Aucune donnée sauvegardée trouvée.', 'warning');
+                }
+            }
+        }
+
+        /**
+         * Vide toutes les données
+         */
+        function clearData() {
+            if (confirm('Êtes-vous sûr de vouloir vider toutes les données?')) {
+                if (window.dataManager) {
+                    // Vider les données en mémoire
+                    dataManager.users = [];
+                    dataManager.products = [];
+                    dataManager.orders = [];
+                    dataManager.clients = [];
+                    dataManager.invoices = [];
+                    
+                    // Sauvegarder le changement
+                    dataManager.saveToLocalStorage();
+                    
+                    // Vider l'affichage
+                    currentData = { users: [], products: [], orders: [] };
+                    displayData();
+                    showStats();
+                    
+                    showAlert('🗑️ Données vidées!', 'info');
+                }
+            }
+        }
+
+        /**
+         * Met à jour les informations de stockage
+         */
+        function updateStorageInfo() {
+            if (window.localStorageAPI) {
+                const stats = localStorageAPI.getStorageStats();
+                const storageInfo = document.getElementById('storage-info');
+                
+                storageInfo.innerHTML = `
+                    <p><strong>Statistiques LocalStorage:</strong></p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-key"></i> Clés: ${stats.totalKeys}</li>
+                        <li><i class="fas fa-memory"></i> Taille: ${stats.totalSizeFormatted}</li>
+                        <li><i class="fas fa-percentage"></i> Utilisation: ${stats.usagePercentage.toFixed(1)}%</li>
+                        <li><i class="fas fa-hdd"></i> Disponible: ${stats.remainingSizeFormatted}</li>
+                    </ul>
+                `;
+            }
+        }
+
+        /**
+         * Affiche un message de chargement
+         */
+        function showLoading(message) {
+            const usersContent = document.getElementById('users-content');
+            usersContent.innerHTML = `
+                <div class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Chargement...</span>
+                    </div>
+                    <p class="mt-2">${message}</p>
+                </div>
+            `;
+        }
+
+        /**
+         * Affiche une alerte
+         */
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.insertBefore(alertDiv, document.body.firstChild);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStorageInfo();
+            
+            // Vérifier si des données existent déjà
+            if (window.dataManager) {
+                dataManager.loadFromLocalStorage();
+                if (dataManager.users.length > 0) {
+                    currentData.users = dataManager.users;
+                    currentData.products = dataManager.products;
+                    currentData.orders = dataManager.orders;
+                    displayData();
+                    showStats();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

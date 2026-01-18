@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Maisons - MyManager</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/houses-management.css">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        
+        <div class="bg-dark border-right" id="sidebar-wrapper">
+            <div class="sidebar-heading text-white">
+                <i class="fas fa-cogs me-2"></i> MyManager
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="dashboard.html" class="list-group-item list-group-item-action bg-dark text-white"><i class="fas fa-tachometer-alt me-2"></i> Dashboard</a>
+                <a href="users.html" class="list-group-item list-group-item-action bg-dark text-white"><i class="fas fa-users me-2"></i> Utilisateurs</a>
+                <a href="products.html" class="list-group-item list-group-item-action bg-dark text-white"><i class="fas fa-box me-2"></i> Produits</a>
+                <a href="clients.html" class="list-group-item list-group-item-action bg-dark text-white"><i class="fas fa-user-tie me-2"></i> Clients</a>
+                <a href="houses-management.html" class="list-group-item list-group-item-action bg-dark text-white active"><i class="fas fa-home me-2"></i> Maisons</a>
+                <a href="orders.html" class="list-group-item list-group-item-action bg-dark text-white"><i class="fas fa-shopping-cart me-2"></i> Commandes</a>
+                <a href="invoices.html" class="list-group-item list-group-item-action bg-dark text-white"><i class="fas fa-file-invoice-dollar me-2"></i> Factures</a>
+                <a href="reports.html" class="list-group-item list-group-item-action bg-dark text-white"><i class="fas fa-chart-line me-2"></i> Rapports</a>
+            </div>
+        </div>
+        
+
+        
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                <div class="container-fluid">
+                    <button class="btn btn-primary" id="menu-toggle"><i class="fas fa-bars"></i></button>
+                    <div class="ms-auto d-flex align-items-center">
+                        <div class="dropdown me-3">
+                            <button class="btn btn-outline-secondary dropdown-toggle btn-sm" type="button" id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-globe"></i> FR
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="languageDropdown">
+                                <li><a class="dropdown-item" href="#" data-lang="fr">Français</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ar">العربية</a></li>
+                            <ul>
+                        </div>
+                        <span class="navbar-text me-3">
+                            Bienvenue, Admin
+                        </span>
+                        <button class="btn btn-outline-danger btn-sm" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="container-fluid p-4">
+                
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="dashboard.html">MyManager</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Gestion des Maisons</li>
+                    </ol>
+                </nav>
+
+                
+                <header class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="h2">Gestion des Maisons</h1>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#houseModal"><i class="fas fa-plus me-2"></i> Ajouter une maison</button>
+                </header>
+
+                
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card text-white bg-primary">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="card-title">Total Maisons</h5>
+                                        <h2 class="mb-0" id="totalHouses">0</h2>
+                                    </div>
+                                    <i class="fas fa-home fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-success">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="card-title">Actives</h5>
+                                        <h2 class="mb-0" id="activeHouses">0</h2>
+                                    </div>
+                                    <i class="fas fa-check-circle fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-warning">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="card-title">En Attente</h5>
+                                        <h2 class="mb-0" id="pendingHouses">0</h2>
+                                    </div>
+                                    <i class="fas fa-clock fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-info">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="card-title">Sous Contrat</h5>
+                                        <h2 class="mb-0" id="underContractHouses">0</h2>
+                                    </div>
+                                    <i class="fas fa-file-contract fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label for="searchInput" class="form-label">Recherche</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                    <input type="text" class="form-control" id="searchInput" placeholder="Rechercher une maison...">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="statusFilter" class="form-label">Statut</label>
+                                <select class="form-select" id="statusFilter">
+                                    <option value="">Tous les statuts</option>
+                                    <option value="active">Active</option>
+                                    <option value="pending">En attente</option>
+                                    <option value="under_contract">Sous contrat</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="sortBy" class="form-label">Trier par</label>
+                                <select class="form-select" id="sortBy">
+                                    <option value="id">ID</option>
+                                    <option value="price">Prix</option>
+                                    <option value="days_on_market">Jours sur le marché</option>
+                                    <option value="listing_start">Date de mise en vente</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button class="btn btn-outline-secondary me-2" onclick="exportToCSV()"><i class="fas fa-file-csv"></i> CSV</button>
+                                <button class="btn btn-outline-primary" onclick="refreshData()"><i class="fas fa-sync-alt"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Liste des Maisons</h5>
+                        <div class="spinner-border spinner-border-sm text-primary d-none" id="loadingSpinner" role="status">
+                            <span class="visually-hidden">Chargement...</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="housesTable">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Image</th>
+                                        <th>Titre</th>
+                                        <th>Prix</th>
+                                        <th>Statut</th>
+                                        <th>Jours sur marché</th>
+                                        <th>Date de mise en vente</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="housesTableBody">
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination justify-content-center" id="pagination">
+                                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Répartition par statut</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="statusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Évolution des prix</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="priceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+    </div>
+    
+
+    
+    <div class="modal fade" id="houseModal" tabindex="-1" aria-labelledby="houseModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="houseModalLabel">Ajouter/Modifier une maison</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="houseForm">
+                        <input type="hidden" id="houseId">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="houseTitle" class="form-label">Titre</label>
+                                    <input type="text" class="form-control" id="houseTitle" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="housePrice" class="form-label">Prix (€)</label>
+                                    <input type="number" class="form-control" id="housePrice" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="houseStatus" class="form-label">Statut</label>
+                                    <select class="form-select" id="houseStatus" required>
+                                        <option value="active">Active</option>
+                                        <option value="pending">En attente</option>
+                                        <option value="under_contract">Sous contrat</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="houseImage" class="form-label">URL de l'image</label>
+                                    <input type="url" class="form-control" id="houseImage" placeholder="https://example.com/image.jpg">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="houseListingStart" class="form-label">Date de mise en vente</label>
+                                    <input type="datetime-local" class="form-control" id="houseListingStart">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="houseListingExpire" class="form-label">Date d'expiration</label>
+                                    <input type="datetime-local" class="form-control" id="houseListingExpire">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="houseDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="houseDescription" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveHouse()">Sauvegarder</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detailsModalLabel">Détails de la maison</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="houseDetails">
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-info" onclick="exportToPDF()"><i class="fas fa-file-pdf"></i> Exporter PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="confirmModalLabel">Confirmation de suppression</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Êtes-vous sûr de vouloir supprimer cette maison ? Cette action est irréversible.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Supprimer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/localStorageAPI.js"></script>
+    <script src="js/localStorageIntegration.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/houses-management.js"></script>
+</body>
+</html>

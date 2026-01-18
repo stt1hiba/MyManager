@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails Facture - MyManager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand ms-3" href="dashboard.html">
+                <i class="fas fa-briefcase me-2"></i><span data-i18n="app.title">MyManager</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <div class="dropdown me-3">
+                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-globe me-1"></i><span id="currentLanguage">Français</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="fr">🇫🇷 Français</a></li>
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="en">🇬🇧 English</a></li>
+                        <li><a class="dropdown-item lang-switch" href="#" data-lang="ar">🇲🇦 العربية</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-outline-light" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt me-1"></i><span data-i18n="nav.logout">Déconnexion</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Détails de la Facture</h2>
+                    <div>
+                        <button class="btn btn-primary me-2" onclick="exportToPDF('detailsContent')">
+                            <i class="fas fa-file-pdf me-1"></i>
+                            <span data-i18n="common.exportPDF">Exporter PDF</span>
+                        </button>
+                        <a href="invoices.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Retour
+                        </a>
+                    </div>
+                </div>
+
+                <div id="detailsContent" class="details-card">
+                    <h3>Informations de la Facture</h3>
+                    <div id="invoiceDetails">
+                        <div class="detail-row">
+                            <div class="detail-label" data-i18n="invoices.id">ID:</div>
+                            <div class="detail-value" id="invoiceId">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label" data-i18n="invoices.client">Client:</div>
+                            <div class="detail-value" id="invoiceClient">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label" data-i18n="invoices.order">Commande:</div>
+                            <div class="detail-value" id="invoiceOrder">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label" data-i18n="invoices.amount">Montant:</div>
+                            <div class="detail-value" id="invoiceAmount">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label" data-i18n="invoices.date">Date:</div>
+                            <div class="detail-value" id="invoiceDate">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Date d'échéance:</div>
+                            <div class="detail-value" id="invoiceDueDate">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label" data-i18n="invoices.status">Statut:</div>
+                            <div class="detail-value" id="invoiceStatus">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/localStorageAPI.js"></script>
+    <script src="js/localStorageIntegration.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        async function loadInvoiceDetails() {
+            await dataManager.loadAllData();
+            const urlParams = new URLSearchParams(window.location.search);
+            const invoiceId = urlParams.get('id');
+            
+            if (!invoiceId) {
+                window.location.href = 'invoices.html';
+                return;
+            }
+
+            const invoice = dataManager.getItemById('invoices', invoiceId);
+            if (!invoice) {
+                window.location.href = 'invoices.html';
+                return;
+            }
+
+            const statusMap = {
+                'paid': { text: 'Payée', class: 'success' },
+                'unpaid': { text: 'Impayée', class: 'warning' },
+                'overdue': { text: 'En retard', class: 'danger' }
+            };
+            const statusInfo = statusMap[invoice.status] || { text: invoice.status, class: 'secondary' };
+
+            document.getElementById('invoiceId').textContent = invoice.id;
+            document.getElementById('invoiceClient').textContent = invoice.clientName;
+            document.getElementById('invoiceOrder').textContent = `#${invoice.orderId}`;
+            document.getElementById('invoiceAmount').textContent = formatCurrency(invoice.amount);
+            document.getElementById('invoiceDate').textContent = formatDate(invoice.date);
+            document.getElementById('invoiceDueDate').textContent = formatDate(invoice.dueDate);
+            document.getElementById('invoiceStatus').innerHTML = `<span class="badge bg-${statusInfo.class}">${statusInfo.text}</span>`;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadInvoiceDetails);
+    </script>
+</body>
+</html>
